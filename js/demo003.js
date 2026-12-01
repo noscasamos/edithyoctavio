@@ -461,7 +461,8 @@ sr.reveal('.nompadres', {
 		distance: '-0' //distancia
 
 
-	}); 
+	});
+	
 sr.reveal('.tiendas', {
 		duration: 1500, //tiempo
 		//delay:700,
