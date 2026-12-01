@@ -623,12 +623,14 @@ Queremos que todos podamos disfrutar y guardar los mejores recuerdos de este dí
        
        
     </form> 
-       
+       <div class="row justify-content-center" id="respuestaEnviada">
+        <h2 class=" col-12 col-lg-12 mt-5 mb-5 text-center" style="font-size: 24px; color:#6F7163; font-family: 'Cormorant Garamond', serif;"><i class="fa fa-check mr-2"></i>Respuesta enviada<br>Gracias por tu confirmación.</b></h2>
+       </div> 
     <h2 id="textodondeycuando2" class="respetuosamente col-12 col-lg-12 mt-2 mb-5 text-center" style="font-size: 16px; color:#6F7163;  font-family: 'Playfair Display', serif;">Recuerda que para accesar al evento deberás mostrar tu invitación e identificación oficial.</b></h2>
 
     <p id="textodondeycuando2" class='textoasistencia col-12 col-lg-12 mb-4 mt-5 text-center' style="font-size: 15px; color:#000;  font-family: 'Playfair Display', serif; letter-spacing:1px">¿Dudas sobre nuestro evento? Puedes pedir información a través de nuestro chat de WhatsApp.<p> 
     <div class=" logos1 row justify-content-center align-items-center mb-5" style="margin: 0 auto"> 
-        <a  href="https://wa.me//14698579520?text=¡Hola!%20Me%20gustaría%20obtener%20más%20información%20sobre%20las%20invitaciones%20digitales.%20&#128513;" class="btnWhats text-center align-items-center col-6" style=""><b><i class="fa fa-whatsapp "></b></i> WhatsApp</a> 
+        <a  href="https://wa.me//14698579520?text=¡Hola!%20Tengo%20una%20duda%20sobre%20el%20evento.%20&#128513;" class="btnWhats text-center align-items-center col-6" style=""><b><i class="fa fa-whatsapp "></b></i> WhatsApp</a> 
     </div>  <br>
      <h4 id="textodondeycuando2" class='dondeyCuando col-12 col-lg-12 text-center' style="color:#6F7163;">¡NO FALTES!</h4> 
      <img class="ornamentainicio text-center   mb-0 mb-md-0" src="img/separador11.png" style="margin-top: -0px; z-index: -9999;" >
@@ -773,13 +775,36 @@ Queremos que todos podamos disfrutar y guardar los mejores recuerdos de este dí
     <script src="js/countdown.js"></script>
   <script src="//maps.googleapis.com/maps/api/js"></script>
   <script src="js/script.js"></script>
+  <script>
+     function bloquear(){
+         nombre = document.getElementById("nombres").value;
+         apellidos = document.getElementById("telefono").value;
+         mensaje = document.getElementById("mensaje").value;
+        //la condición
+        if (nombre.length == 0 || apellidos.length == 0 ||  mensaje.length == 0) {
+            return false;
+        }else{
+             document.getElementById("loading").style.display = "block";
+     document.getElementById("botonForm").style.opacity = 0.7;
+     document.getElementById("botonForm").textContent = 'Enviando espere por favor...';
+          document.getElementById("botonForm").style.zinicio=-100;
+         
+      setTimeout(function () {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("botonForm").disabled = false;
+        
+        
+        }, 3000);
+ }
 
-   <script>
+        }
 
+ 
+    document.getElementById("respuestaEnviada").style.display = "none";
          let comprobar = "1";
-        let scriptURL = 'https://script.google.com/macros/s/AKfycbzrv50X2VPBwqzKJfiVaDCBZ5lhD7z7EoKIp3H9w2stbTVH5dSI5VanIRTFS305mg4Hxg/exec';
+        let scriptURL = 'https://script.google.com/macros/s/AKfycbxuq7Ex08hrHJq8U8_M03ZZlWWqeoWXrxSvSwrmta73AAa_2jZYwarQUGJlvY9lRQDF/exec';
         let form = document.forms['submit-form'];
-
+ 
         form.addEventListener('submit', e => {
             e.preventDefault();
             fetch(scriptURL, {
@@ -791,7 +816,7 @@ Queremos que todos podamos disfrutar y guardar los mejores recuerdos de este dí
                 
                 console.log(res);
                 if(res.status === 200){
-
+                       
                    const myButton = document.getElementById('botonForm');
     myButton.disabled = true;
     myButton.style.opacity = 0.7;
@@ -802,14 +827,14 @@ Queremos que todos podamos disfrutar y guardar los mejores recuerdos de este dí
         console.log('Espera por favor...');
         form.reset();
         alert('Datos enviados correctamente.');
-                     
-                       
+        document.getElementById("form-register").style.display = "none"; 
+        document.getElementById("respuestaEnviada").style.display = "block";
         myButton.textContent = 'Enviado';
         myButton.style.opacity = 0;
         myButton.disabled = true;
     }, 3500);
                     
-                     
+                      
 document.getElementById("boletos").disabled=true;
                       document.getElementById("nombres").disabled=true;
                        document.getElementById("telefono").disabled=true;
@@ -824,6 +849,7 @@ document.getElementById("boletos").disabled=true;
                 console.error('Error', error.message)
             });
         });
+
 function habilitar(value)
         {
             if(value=="Sí" || value==true)
@@ -874,6 +900,7 @@ function habilitar(value)
   window.addEventListener("scroll", callbackFunc);
 })();
 
+    
     </script>
 
 </body>

@@ -220,14 +220,7 @@ sr.reveal('#textolibre', {
 
 
 	}); 
-									sr.reveal('.logos1', {
-		duration: 2000, //tiempo
-		delay:800,
-		origin: 'left', //origen
-		distance: '100px' //distancia
-
-
-	}); 
+		
 sr.reveal('#textolibre2', {
 		duration: 2000, //tiempo
 		delay:500,
@@ -462,7 +455,7 @@ sr.reveal('.nompadres', {
 
 
 	});
-	
+
 sr.reveal('.tiendas', {
 		duration: 1500, //tiempo
 		//delay:700,
